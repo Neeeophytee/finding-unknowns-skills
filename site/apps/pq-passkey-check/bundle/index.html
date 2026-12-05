@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Can your setup use post-quantum passkeys? Test a real WebAuthn registration and signature. Open source, browser-local, and built for agents.">
+  <meta name="theme-color" content="#faf6f1">
+  <link rel="icon" type="image/svg+xml" href="./web/icon.svg">
+  <link rel="canonical" href="https://oss.flowstacks.xyz/pq-passkey-check">
+  <title>PQ Passkey Check — WebAuthn compatibility test</title>
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#checker">Skip to checker</a>
+  <header class="nav wrap">
+    <a class="brand" href="https://oss.flowstacks.xyz/"><img src="./web/icon.svg" width="32" height="32" alt=""><span>Flow<span class="accent">Stacks</span></span><span class="brand-divider">/</span><span class="brand-section">Open Source</span></a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#agents">For agents</a><a href="https://github.com/smukh/pq-passkey-check" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <a class="breadcrumb" href="https://oss.flowstacks.xyz/">← All open-source projects</a><div class="eyebrow"><span class="pill">PQ PASSKEY CHECK</span> APACHE-2.0 · v0.1.0</div>
+      <h1>Test post-quantum<br><em>passkey support.</em></h1>
+      <p class="intro">Create a disposable passkey and verify a sign-in signature. <br>Verification runs locally in your browser.</p>
+      <div class="hero-notes"><span>No account</span><span>No API keys</span><span>No report uploads</span></div>
+      <aside class="hero-card" aria-label="How the test works"><span class="eyebrow">ONE REAL ATTEMPT</span><div class="step"><span>01</span><p>Create a passkey<small>Ask for one signature algorithm.</small></p></div><div class="step"><span>02</span><p>Verify a sign-in<small>Check the returned signature locally.</small></p></div><div class="step"><span>03</span><p>Keep the evidence<small>Export a report without credential data.</small></p></div></aside>
+    </section>
+
+    <section class="workspace wrap" id="checker" aria-labelledby="check-title">
+      <div class="panel-head"><div><p class="eyebrow">THE COMPATIBILITY PROBE</p><h2 id="check-title">Test one signature algorithm.</h2></div><span class="local-tag">Runs in your browser</span></div>
+      <div class="probe-layout">
+        <div class="controls">
+          <label for="algorithm">Signature algorithm</label>
+          <select id="algorithm"><option value="-49">ML-DSA-65 · post-quantum</option><option value="-48">ML-DSA-44 · post-quantum</option><option value="-50">ML-DSA-87 · post-quantum</option><option value="-7">ES256 · classical baseline</option></select>
+          <label for="provider">Authenticator / password manager <span class="optional">optional</span></label>
+          <select id="provider"><option>Unspecified</option><option>1Password</option><option>Bitwarden</option><option>Apple Passwords</option><option>Google Password Manager</option><option>Hardware key</option><option>Other</option></select>
+          <p class="field-note">You select the provider. We cannot independently identify it.</p>
+          <div class="consent"><input type="checkbox" id="consent"><label for="consent">I understand this creates a disposable test passkey in my chosen authenticator.</label></div>
+          <button id="start" class="primary" disabled>Create test passkey</button>
+          <button id="verify" class="primary" hidden>Verify sign-in</button>
+          <button id="cancel" class="secondary" hidden>Cancel request</button>
+          <button id="reset" class="text-button" hidden>Start a new test</button>
+          <p class="field-note" id="privacy">Test keys stay in your authenticator. Public credential data lives in this tab’s memory only. Refreshing clears it.</p>
+        </div>
+        <div class="results" aria-labelledby="result-title">
+          <div class="result-top"><span class="eyebrow" id="result-title">TEST RESULT</span><span id="status" class="status" data-state="idle">Ready</span></div>
+          <div class="result-symbol" id="symbol" aria-hidden="true">⌁</div>
+          <h3 id="result-heading">Choose an algorithm to test.</h3>
+          <p id="result-message" role="status" aria-live="polite">Select an algorithm and create a test passkey. Post-quantum support varies across browsers and authenticators.</p>
+          <dl id="metrics" hidden></dl>
+          <button id="download" class="secondary" hidden>Download JSON report</button>
+          <p class="result-foot">A successful test applies to this attempt and authenticator. It is not a security certification.</p>
+        </div>
+      </div>
+      <div class="panel-bottom"><span>NO SILENT FALLBACK</span><p>Only your selected algorithm is offered. A classical passkey never counts as a post-quantum pass.</p></div>
+    </section>
+
+    <section class="explain wrap" id="how" aria-labelledby="how-title">
+      <div><p class="eyebrow">WHAT THE RESULT MEANS</p><h2 id="how-title">What each result means.</h2><p class="section-intro">Encryption and authentication are different layers. This tool tests the signature used in a passkey ceremony.</p></div>
+      <div class="meaning-list">
+        <article><span class="meaning-icon pass">✓</span><div><h3>Passed</h3><p>Registration matched the requested algorithm, and a fresh sign-in signature verified with user verification.</p></div></article>
+        <article><span class="meaning-icon">—</span><div><h3>Unsupported</h3><p>The registration request returned NotSupportedError. We cannot identify which component rejected it.</p></div></article>
+        <article><span class="meaning-icon">?</span><div><h3>Inconclusive</h3><p>A cancellation, timeout, or platform restriction prevented a result. This does not establish lack of support.</p></div></article>
+        <article><span class="meaning-icon fail">×</span><div><h3>Failed</h3><p>Returned data did not pass our checks. The report includes a bounded error code for investigation.</p></div></article>
+      </div>
+    </section>
+
+    <section class="agents-section wrap" id="agents" aria-labelledby="agents-title">
+      <div><p class="eyebrow">FOR YOUR CODING AGENT</p><h2 id="agents-title">Check passkeys with<br>your coding agent.</h2><p>One portable skill. An offline command-line tool. Structured evidence for Claude Code, Codex, Hermes, Cursor, Kimi, and other skills-compatible clients.</p><p class="field-note">Installation support and tested execution are documented separately in the repository.</p><a class="inline-link" href="./downloads/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">Agent compatibility and test coverage</a></div>
+      <div class="terminal"><div class="terminal-bar"><span></span><span></span><span></span><span class="terminal-caption">COPY THE SKILL · CODEX EXAMPLE</span></div><pre><code>mkdir -p .agents/skills
+cp -R path/to/repo/skills/check-pq-passkeys .agents/skills/</code></pre><p>Copy the whole folder, then ask your agent:</p><blockquote>“Check our WebAuthn registration options for PQ algorithms. Tell me what is configured and what still needs a real device test.”</blockquote><p class="terminal-note">Configuration checks and synthetic self-tests never claim device compatibility.</p></div>
+    </section>
+
+    <section class="limits wrap" aria-labelledby="limits-title"><h2 id="limits-title">What this test covers.</h2><p>We check origin, challenge, RP ID, user presence and verification, algorithm, credential binding, flags, counter, and the sign-in signature. Attestation is requested as “none”; manufacturer trust, recovery, TLS, production server acceptance, and hardware security are outside scope.</p><p>Exports omit credential IDs, public keys, challenges, signatures, and raw authentication data. Reports include your browser’s user-agent string and selected provider; inspect before sharing. You can remove the disposable “PQ Passkey Check” credential in your authenticator after testing.</p><div class="reference-links"><a href="https://www.rfc-editor.org/rfc/rfc9964.html" target="_blank" rel="noopener noreferrer">RFC 9964 · ML-DSA / COSE</a><a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener noreferrer">WebAuthn specification</a></div></section>
+  </main>
+  <footer class="wrap"><a class="footer-brand" href="https://flowstacks.xyz">Flow<span class="accent">Stacks</span></a><p>Apache-2.0 · No telemetry · Experimental diagnostic</p><div><a href="https://oss.flowstacks.xyz/">All projects</a><a href="https://github.com/smukh/pq-passkey-check">Source &amp; docs ↗</a></div></footer>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

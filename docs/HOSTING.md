@@ -36,3 +36,7 @@ Finding Unknowns, Agent Stylebooks, AI Cost-Cutter Skills, and Accessibility Age
 ## OSS program scope
 
 Apply for Finding Unknowns using its dedicated page and repository. Explain that the site also lists other projects; do not assume that credits awarded for one project cover unrelated pages. Confirm the permitted shared-hosting scope with Vercel before using program credits.
+
+## Interactive project pages
+
+The PQ Passkey Check catalog entry points to an interactive checker at `/pq-passkey-check`. Its versioned static bundle is maintained in `site/apps/pq-passkey-check/bundle/`; update instructions and license details are in the adjacent README. The generator rewrites bundle asset URLs beneath the project slug and retains all other project pages. No GitHub integration or hosting settings need to change for this page.

@@ -82,6 +82,23 @@ def build(output=None):
         (output / (slug+'.html' if slug else 'index.html')).write_text(page)
     for file in ['styles.css', 'icon.svg']:
         shutil.copy2(ROOT / 'site' / file, output / file)
+    for p in projects:
+        if not p.get('static_app'):
+            continue
+        source = ROOT / 'site/apps' / p['slug'] / 'bundle'
+        if not (source / 'index.html').is_file() or any(f.is_symlink() for f in source.rglob('*')):
+            raise ValueError('static app must be a complete bundle without symlinks')
+        # Keep cleanUrls project routes while isolating each app's assets.
+        page = (source / 'index.html').read_text()
+        for folder in ['assets', 'web', 'downloads']:
+            page = page.replace('./'+folder+'/', '/'+p['slug']+'/'+folder+'/')
+        (output / (p['slug']+'.html')).write_text(page)
+        target = output / p['slug']
+        if target.exists():
+            shutil.rmtree(target)
+        target.mkdir()
+        for folder in ['assets', 'web', 'downloads']:
+            shutil.copytree(source / folder, target / folder)
     (output / 'vercel.json').write_text(json.dumps({'version':2,'cleanUrls':True,'trailingSlash':False},indent=2)+'\n')
     (output / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
     urls=[ORIGIN+('/'+slug if slug else '/') for slug, *_ in pages]

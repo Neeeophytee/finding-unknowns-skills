@@ -218,5 +218,28 @@
     "stars": 4,
     "stars_checked_at": "2026-09-28",
     "contribute_url": "https://github.com/smukh/skill-adapter/blob/main/CONTRIBUTING.md"
+  },
+  {
+    "slug": "pq-passkey-check",
+    "name": "PQ Passkey Check",
+    "repo": "smukh/pq-passkey-check",
+    "category": "Security tooling",
+    "license": "Apache-2.0",
+    "tagline": "Test post-quantum passkey support.",
+    "description": "A browser-local WebAuthn diagnostic, offline CLI, and portable agent skill for checking ML-DSA and ES256 signatures.",
+    "audience": "Developers testing passkey algorithms and coding agents reviewing WebAuthn configuration.",
+    "features": [
+      "Test one selected algorithm without silent fallback.",
+      "Verify a fresh sign-in signature in your browser.",
+      "Export a report without credential identifiers or key material."
+    ],
+    "command": "git clone https://github.com/smukh/pq-passkey-check.git\ncd pq-passkey-check\nnpm ci\nnpm run dev",
+    "example": "Check our WebAuthn registration options for PQ algorithms and explain what still needs a real device test.",
+    "outcome": "Evidence for one test attempt, with unsupported, inconclusive, and failed results distinguished.",
+    "limits": "An experimental diagnostic, not a security certification. Synthetic self-tests and configuration checks do not prove real-device support.",
+    "stars": 0,
+    "stars_checked_at": "2026-12-05",
+    "contribute_url": "https://github.com/smukh/pq-passkey-check/blob/main/CONTRIBUTING.md",
+    "static_app": true
   }
 ]
