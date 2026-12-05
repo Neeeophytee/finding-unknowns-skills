@@ -52,6 +52,36 @@ node skills/check-pq-passkeys/scripts/pq-check.mjs inspect examples/registration
 
 The same self-contained `skills/check-pq-passkeys/` folder supports Claude Code, Codex, Hermes, Cursor, Kimi and other clients that implement the Agent Skills format and permit local commands. Node is required for execution. Discovery and runtime evidence are separate; see [COMPATIBILITY.md](COMPATIBILITY.md).
 
+### Install with npx
+
+Run this from the project where you want to use the skill:
+
+```sh
+npx skills add smukh/pq-passkey-check --skill check-pq-passkeys --copy
+```
+
+This uses the [skills CLI](https://github.com/vercel-labs/skills) to fetch the complete skill folder directly from GitHub. Select your agent if prompted. `--copy` preserves the bundled CLI, references, and licenses without agent-directory symlinks. This repository does not need an npm package release.
+
+The current skills installer (1.10.1) requires **Node >=22.20.0**; Node 24 is recommended. The installed checker itself supports Node >=20.19.
+
+For Claude Code specifically:
+
+```sh
+npx skills add smukh/pq-passkey-check --skill check-pq-passkeys --agent claude-code --copy
+```
+
+Add `--global` to install at user scope instead of project scope. To preview discovery without installing:
+
+```sh
+npx skills add smukh/pq-passkey-check --list
+```
+
+Public-repository discovery was verified with the patched installer described in [COMPATIBILITY.md](COMPATIBILITY.md). A plain `npx skills` invocation uses upstream installer dependencies and does not inherit that test environment's `tar` override. Whole-folder copying avoids the external installer.
+
+After installation, start a fresh agent session and ask: “Use check-pq-passkeys to inspect our WebAuthn registration options. Separate configuration evidence from what still needs a real browser and authenticator test.”
+
+### Install by copying
+
 **Recommended: copy the whole skill folder.** No third-party installer or package download is needed to use it.
 
 ```sh
