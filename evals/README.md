@@ -38,7 +38,7 @@ Judge decisions and observable outcomes, not exact wording or section names. Che
 
 ## Current evidence
 
-The fixtures and deterministic probes are reproducible. No independent model comparison or cross-agent behavioral improvement is claimed for the new skills. The new skills shipped in [v1.4.0](https://github.com/Neeeophytee/finding-unknowns-skills/releases/tag/v1.4.0). Comparative behavioral trials remain a future evidence milestone; publication does not establish behavioral improvement.
+[Three blinded pilots of `test-blindspots`](test-blindspots-pilots.md) found the same target defects with and without the skill. The report separates historical agent-assisted changes from controlled experiments and explains how we checked potential false alarms.
 
 ## Regression-proof candidate — 1.5.0
 
