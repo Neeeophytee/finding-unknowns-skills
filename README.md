@@ -190,8 +190,8 @@ To cite this repository, copy the BibLaTeX entry below or download [references.b
 @online{neeeophytee2026findingunknowns,
   author = {Mitra, Shilpa},
   title = {Finding-Unknowns Skills},
-  date = {2026-09-27},
-  version = {1.5.0},
+  date = {2026-12-22},
+  version = {1.5.1},
   url = {https://github.com/Neeeophytee/finding-unknowns-skills},
   langid = {english}
 }

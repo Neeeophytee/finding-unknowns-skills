@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1 — 2026-12-22
+
+- Publish [three blinded review pilots](evals/test-blindspots-pilots.md) for `test-blindspots`. Both review methods caught the same target defects.
+- Document the false alarms, a defective control and the limits of the comparison.
+- Keep all 14 skills unchanged from v1.5.0.
+
 ## 1.5.0 — 2026-09-27
 
 - Add `regression-proof` for evidence-backed bug fixes; preserve all thirteen existing skill files unchanged.
