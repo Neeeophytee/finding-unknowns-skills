@@ -241,5 +241,27 @@
     "stars_checked_at": "2026-12-05",
     "contribute_url": "https://github.com/smukh/pq-passkey-check/blob/main/CONTRIBUTING.md",
     "static_app": true
+  },
+  {
+    "slug": "last-1-year",
+    "name": "Last 1 Year",
+    "repo": "Neeeophytee/last-1-year",
+    "category": "Agent skills",
+    "license": "MIT",
+    "tagline": "What got easier this year?",
+    "description": "Use 13 agent skills to turn selected notes, calendar entries and commits into a personal annual review.",
+    "audience": "Anyone looking back on a year of work, learning or personal projects with a few dated records to start from.",
+    "features": [
+      "Rebuild a timeline and mark months your records barely cover.",
+      "Find overlooked wins, recurring obstacles and decisions that shaped later work.",
+      "Save a Markdown review to compare with next year’s records."
+    ],
+    "command": "npx skills add Neeeophytee/last-1-year --skill last-1-year",
+    "example": "In February I built the weekly report by hand. In April I automated it. In July a teammate ran it while I was away. What changed, and what can’t we tell from these notes?",
+    "outcome": "A documented handoff in July, a possible link to the April automation and an open question about how much time it saved.",
+    "limits": "Start with redacted excerpts. Keep personal records outside public repositories. Your model and tools determine where data is processed.",
+    "stars": 1,
+    "stars_checked_at": "2026-12-24",
+    "contribute_url": "https://github.com/Neeeophytee/last-1-year/blob/main/CONTRIBUTING.md"
   }
 ]
