@@ -32,5 +32,20 @@ class SiteChecks(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'complete bundle'):
                     build_site.build(output)
 
+class RankingChecks(unittest.TestCase):
+    def test_refresh_and_fallback(self):
+        projects = [dict(name='Beta', stars=2), dict(name='alpha', stars=2), dict(name='Gamma', stars=1)]
+        with patch.object(build_site, 'github_stars', lambda p: 9 if p['name']=='Gamma' else 2):
+            fresh = build_site.ranked(projects, refresh=True)
+        self.assertEqual([p['name'] for p in fresh], ['Gamma', 'alpha', 'Beta'])
+        def incomplete(p):
+            if p['name']=='Beta':
+                raise TimeoutError()
+            return 99
+        with patch.object(build_site, 'github_stars', incomplete):
+            saved = build_site.ranked(projects, refresh=True)
+        self.assertEqual([(p['name'],p['stars']) for p in saved], [('alpha',2),('Beta',2),('Gamma',1)])
+
+
 if __name__ == '__main__':
     unittest.main()

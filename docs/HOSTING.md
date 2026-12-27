@@ -15,11 +15,11 @@ All nine pages and the shared CSS/icon returned HTTP 200 without authentication.
 
 `oss.flowstacks.xyz` is live with HTTPS. Authoritative DNS is hosted by Hostinger (`hermes.dns-parking.com` and `artemis.dns-parking.com`). FlowStacks desktop navigation, mobile navigation, and footer now link to this custom domain.
 
-Cards are sorted by the star-count snapshot recorded in `site/projects.json` on September 9, 2026. Star badges refresh independently; ordering changes when those recorded counts are refreshed and the site is rebuilt. Each card links directly to its repository through “Star it.” Each project page links to its contribution guide, or GitHub’s repository contribution page when no guide exists.
+The command-line build refreshes public GitHub star counts with curl and sorts descending, breaking ties alphabetically. If a request fails, the entire build uses the saved counts in `site/projects.json`. Use `--offline` for a deterministic snapshot build. Badges can change between deployments. Rebuild and redeploy to refresh the published order. Each card links directly to its repository through “Star it.” Each project page links to its contribution guide, or GitHub’s repository contribution page when no guide exists.
 
 ## Source and rebuild
 
-`site/projects.json` is the reviewed eight-project catalog. `scripts/build_site.py` generates the directory, one page per project, the sitemap, and static deployment configuration into ignored `site/dist/`. The Finding Unknowns skill listing comes directly from its unchanged SKILL.md files.
+`site/projects.json` is the reviewed project catalog. `scripts/build_site.py` generates the directory, one page per project, the sitemap, and static deployment configuration into ignored `site/dist/`. The Finding Unknowns skill listing comes directly from its unchanged SKILL.md files.
 
 ```bash
 python scripts/build_site.py

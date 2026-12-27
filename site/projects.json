@@ -17,8 +17,8 @@
     "example": "Before committing to this integration, test whether replaying the same webhook can create duplicate orders.",
     "outcome": "A reproducible experiment, a verdict limited to the tested conditions, and the decision that changes as a result.",
     "limits": "Discovery and packaging checks are distinct from behavioral evaluation. Eleven workflows draw on Thariq Shihipar’s essays; two are maintainer-designed extensions. Sources remain credited in the repository.",
-    "stars": 327,
-    "stars_checked_at": "2026-09-09",
+    "stars": 390,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/finding-unknowns-skills/blob/main/CONTRIBUTING.md"
   },
   {
@@ -39,8 +39,8 @@
     "example": "Does this server answer a cold request with the required stateless protocol surface?",
     "outcome": "A recorded response and a scoped conformance verdict, with inaccessible endpoints kept separate from demonstrated failures.",
     "limits": "Results are dated observations. Server counts and operator counts are different adoption signals. No license was declared in the repository files checked on September 9, 2026.",
-    "stars": 1,
-    "stars_checked_at": "2026-09-09",
+    "stars": 3,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/mcp-stateless-conformance/blob/main/CONTRIBUTING.md"
   },
   {
@@ -61,8 +61,8 @@
     "example": "Find a workflow for this task, then inspect which parts were actually checked.",
     "outcome": "A reference recipe and its verification scope, ready to assess against your own workload.",
     "limits": "The collection’s selection and arrangement use CC0. Linked workflows and the FlowStacks platform retain their own terms. Recipe checks do not establish model quality for every workload.",
-    "stars": 28,
-    "stars_checked_at": "2026-09-09",
+    "stars": 59,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/awesome-ai-workflows/blob/main/CONTRIBUTING.md"
   },
   {
@@ -83,8 +83,8 @@
     "example": "Use google-developer-docs to turn these notes into a setup guide.",
     "outcome": "A guide organized around prerequisites and actions, with supplied facts and technical meaning preserved.",
     "limits": "These are independently written, community-maintained interpretations of public guidance, not official source-organization products. Third-party guides retain their own terms.",
-    "stars": 59,
-    "stars_checked_at": "2026-09-09",
+    "stars": 101,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/agent-stylebooks/blob/main/CONTRIBUTING.md"
   },
   {
@@ -105,8 +105,8 @@
     "example": "Compare the original image and its published copy. Which provenance evidence survives, and what cannot be verified?",
     "outcome": "A scoped survival report that separates present, missing, verified, and unavailable evidence.",
     "limits": "This is not a universal AI-authorship detector. Unsupported or unavailable detectors remain unknown. Cryptographic verification requires suitable local tooling and trust configuration.",
-    "stars": 13,
-    "stars_checked_at": "2026-09-09",
+    "stars": 18,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/ai-watermarks-reality-check/blob/main/CONTRIBUTING.md"
   },
   {
@@ -127,8 +127,8 @@
     "example": "Audit our token receipts, identify the expensive tasks, and propose one cheaper route with a check for quality loss.",
     "outcome": "An evidence-backed cost hypothesis and a workload-specific comparison, rather than an assumed saving.",
     "limits": "The repository runs deterministic proof blocks in CI. Actual model quality and cost must be measured on your workload; provider prices and limits can change.",
-    "stars": 18,
-    "stars_checked_at": "2026-09-09",
+    "stars": 19,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/ai-cost-cutter-skills/contribute"
   },
   {
@@ -150,7 +150,7 @@
     "outcome": "Candidate profiles and documented API interactions for the caller to assess.",
     "limits": "This project describes a hosted API. Some operations incur charges or on-chain effects; follow the current API documentation. No license was declared in the repository files checked on September 9, 2026.",
     "stars": 2,
-    "stars_checked_at": "2026-09-09",
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/agent-arena-skill/contribute"
   },
   {
@@ -171,8 +171,8 @@
     "example": "Audit this checkout state, fix one confirmed issue in the source, and replay the same state to verify the repair.",
     "outcome": "Before-and-after evidence with resolved, remaining, and newly introduced findings kept distinct.",
     "limits": "Automated and agent-assisted checks cover a subset of accessibility barriers. They do not certify WCAG conformance or replace human accessibility testing.",
-    "stars": 7,
-    "stars_checked_at": "2026-09-09",
+    "stars": 13,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/smukh/a11y-agent-skills/blob/main/CONTRIBUTING.md"
   },
   {
@@ -194,7 +194,7 @@
     "outcome": "A fictional sample roll to try immediately. Run /credits after working to see the session activity the Mod observed.",
     "limits": "Requires early-access function hooks; tested with Claude Code 2.1.272 in the terminal. File credits count successful Edit, Write, and NotebookEdit calls. Bash and external-editor changes are excluded. Statistics reset when the Mod reloads.",
     "stars": 2,
-    "stars_checked_at": "2026-09-16",
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/smukh/roll-credits/blob/main/CONTRIBUTING.md"
   },
   {
@@ -215,8 +215,8 @@
     "example": "Use skill-adapter to adapt ./my-skill for GPT-6 Astra. Preserve its workflow and supporting files, and write a separate adapted copy with a change report.",
     "outcome": "An adapted skill package you can inspect alongside the original and install in your agent.",
     "limits": "Invoke the adapter explicitly. The GPT-6 Astra smoke evaluation checked workflow preservation; it does not establish performance gains across models. Source updates require re-adaptation; automatic upstream merging is not implemented.",
-    "stars": 4,
-    "stars_checked_at": "2026-09-28",
+    "stars": 7,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/smukh/skill-adapter/blob/main/CONTRIBUTING.md"
   },
   {
@@ -237,8 +237,8 @@
     "example": "Check our WebAuthn registration options for PQ algorithms and explain what still needs a real device test.",
     "outcome": "Evidence for one test attempt, with unsupported, inconclusive, and failed results distinguished.",
     "limits": "An experimental diagnostic, not a security certification. Synthetic self-tests and configuration checks do not prove real-device support.",
-    "stars": 0,
-    "stars_checked_at": "2026-12-05",
+    "stars": 2,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/smukh/pq-passkey-check/blob/main/CONTRIBUTING.md",
     "static_app": true
   },
@@ -249,7 +249,7 @@
     "category": "Agent skills",
     "license": "MIT",
     "tagline": "What got easier this year?",
-    "description": "Use 13 agent skills to turn selected notes, calendar entries and commits into a personal annual review.",
+    "description": "Turn selected notes, calendar entries, commits and AI conversations into a personal annual review.",
     "audience": "Anyone looking back on a year of work, learning or personal projects with a few dated records to start from.",
     "features": [
       "Rebuild a timeline and mark months your records barely cover.",
@@ -260,8 +260,8 @@
     "example": "In February I built the weekly report by hand. In April I automated it. In July a teammate ran it while I was away. What changed, and what can’t we tell from these notes?",
     "outcome": "A documented handoff in July, a possible link to the April automation and an open question about how much time it saved.",
     "limits": "Start with redacted excerpts. Keep personal records outside public repositories. Your model and tools determine where data is processed.",
-    "stars": 1,
-    "stars_checked_at": "2026-12-24",
+    "stars": 33,
+    "stars_checked_at": "2026-12-27",
     "contribute_url": "https://github.com/Neeeophytee/last-1-year/blob/main/CONTRIBUTING.md"
   }
 ]

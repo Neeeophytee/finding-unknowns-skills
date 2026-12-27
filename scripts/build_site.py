@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Build the FlowStacks OSS hub and individual project pages without hosting side effects."""
+import argparse
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import html
 import json
 import re
@@ -15,6 +18,30 @@ ORIGIN = "https://oss.flowstacks.xyz"
 e = html.escape
 
 
+def github_stars(project):
+    # Public GitHub data only. No browser requests or deployment credentials.
+    result = subprocess.run(
+        ["curl", "-qfsS", "--max-time", "10", "https://api.github.com/repos/" + project["repo"]],
+        text=True, capture_output=True, check=True, timeout=12,
+    )
+    count = json.loads(result.stdout)["stargazers_count"]
+    if type(count) is not int or count < 0:
+        raise ValueError("invalid star count")
+    return count
+
+
+def ranked(projects, refresh=False):
+    if refresh:
+        try:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                counts = list(pool.map(github_stars, projects))
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+            print(f"GitHub refresh failed ({error}). Using the complete saved snapshot.", file=sys.stderr)
+        else:
+            projects = [dict(p, stars=count) for p, count in zip(projects, counts)]
+    return sorted(projects, key=lambda p: (-p["stars"], p["name"].casefold()))
+
+
 def load_projects():
     projects = json.loads((ROOT / "site/projects.json").read_text())
     slugs = set()
@@ -24,7 +51,7 @@ def load_projects():
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", p["repo"]):
             raise ValueError("invalid GitHub repository")
         slugs.add(p["slug"])
-    return sorted(projects, key=lambda p: (-p["stars"], p["name"].casefold()))
+    return ranked(projects)
 
 
 def star_badge(p):
@@ -65,10 +92,12 @@ def project_page(p, projects):
     return body
 
 
-def build(output=None):
+def build(output=None, *, refresh=False):
     output = Path(output) if output else ROOT / 'site/dist'
     output.mkdir(parents=True, exist_ok=True)
     projects = load_projects()
+    if refresh:
+        projects = ranked(projects, refresh=True)
     template = (ROOT / 'site/index.html').read_text()
     pages = [('', 'Open tools & public projects', f'Explore {len(projects)} maintained projects in the FlowStacks open-source collection, with source links, installation guidance, and individual licenses.', catalog(projects))]
     pages += [(p['slug'], p['name'], p['description'], project_page(p, projects)) for p in projects]
@@ -108,4 +137,6 @@ def build(output=None):
 
 
 if __name__ == '__main__':
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true", help="Use the saved star counts")
+    build(refresh=not parser.parse_args().offline)
